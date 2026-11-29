@@ -40,10 +40,10 @@ const containerPaths = new Set([
   "studyInformation.fdaCrossReportedIndNumbers",
   "studyInformation.studyRegistrationNumbers",
 ]);
-// Registered for validation/error state, but ExpeditedCriteriaFields renders no
-// independently editable control for this companion.
+// Validation/error paths without independently editable controls.
 const nonInputPaths = new Set([
   "safetyReportIdentification.fulfilExpeditedCriteriaNullFlavor",
+  "reactions.seriousnessCriteria",
 ]);
 
 function normalize(raw) {

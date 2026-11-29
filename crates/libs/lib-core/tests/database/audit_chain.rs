@@ -677,7 +677,7 @@ async fn audit_verifier_detects_every_protected_field_and_unknown_versions(
 			"user_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc'::uuid",
 		),
 		("reason_for_change", "reason_for_change = '|tampered|'"),
-		("change_category", "change_category = ''"),
+		("change_category", "change_category = 'tampered'"),
 		(
 			"e_signature_id",
 			"e_signature_id = 'dddddddd-dddd-dddd-dddd-dddddddddddd'::uuid",
@@ -692,7 +692,7 @@ async fn audit_verifier_detects_every_protected_field_and_unknown_versions(
 		),
 		("changed_fields", "changed_fields = 'null'::jsonb"),
 		("ip_address", "ip_address = '192.0.2.10'::inet"),
-		("user_agent", "user_agent = ''"),
+		("user_agent", "user_agent = 'tampered'"),
 		(
 			"created_at",
 			"created_at = created_at + interval '1 microsecond'",

@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "baseCommit": "7c344f3934faeb2bb10cf5cae1309244678e602e",
+  "overallStatus": "PARTIAL_PENDING_UI_EVIDENCE_AND_AGENCY_CREDENTIALS",
+  "ci": {
+    "observedRun": "https://github.com/QVIS-safety/e2br3/actions/runs/46001958966",
+    "observedConclusion": "failure",
+    "remoteBootstrapJob": "passed",
+    "remoteFailure": "API manifest contained two stale source hashes",
+    "apiManifestRegeneratedAndLocallyVerified": true,
+    "inputContractLock": {
+      "status": "owner approved; 13 issue paths verified against backend validation bindings; lock updated and check passed",
+      "approvedFingerprint": "05e84ed4cf99f871a426c394cdd8d476cdbeb5c103def3af44f55ee44df9529e",
+      "difference": "Only 13 issuePath additions from the previous committed change; removing those additions reproduces the approved fingerprint exactly",
+      "inputAcceptanceRulesChangedByThisTask": false
+    },
+    "uiExecutionLedger": {
+      "status": "stale; not rewritten to claim unperformed UI verification",
+      "currentFieldCount": 356,
+      "historicalFieldCount": 358,
+      "newTarget": "CI|ICH|C.local.sourceDocumentBase64|sourceDocuments[].sourceDocumentBase64",
+      "retiredTargets": [
+        "AE|ICH|E.i.local.serious|reactions[].seriousness.serious",
+        "AE|ICH|E.local.expectedness|reactions[].expectedness",
+        "AE|ICH|E.local.severity|reactions[].severity"
+      ]
+    },
+    "remoteRerunOrPushPerformedDuringVerification": false
+  },
+  "actualServerValidation": {
+    "emptyDatabaseBootstrapAndChecksumCheck": "passed without development seed",
+    "emptyDatabaseCaseCount": 0,
+    "backendHealthStatus": 204,
+    "actualDataTablesCompared": 94,
+    "actualDataRowsCompared": 130905,
+    "allRowCountsAndSortedContentHashesMatch": true,
+    "originalDatabaseModified": false,
+    "existingAccountLoginStatus": 200,
+    "existingCaseReadStatus": 200,
+    "ichXmlStatus": 200,
+    "fdaXmlStatus": 200,
+    "mfdsXmlStatus": 200,
+    "exportedXmlWellFormed": true,
+    "organizationAdminProfileReadStatus": 403,
+    "systemAdminProfileListStatus": 200,
+    "unauthenticatedRuntimeProfileStatus": 401,
+    "authenticatedRuntimeProfileStatus": 200,
+    "runtimeProfileCacheControl": "no-store",
+    "javaGatewayHealthStatus": 200,
+    "javaGatewayActiveProfiles": 0,
+    "actualCaseSenderLinked": false,
+    "agencyTransmissionAttempted": false,
+    "agencyTransmissionStatus": "Not verified: owner confirmed regulator Test registration materials are unavailable; local receiver results are not regulator connectivity evidence"
+  },
+  "regressionChecks": {
+    "originalFiveFailuresFixed": true,
+    "database": {"passed": 22, "failed": 0},
+    "as2ProfilePermissionsIsolationEncryptionRotationRevocation": {"passed": 3, "failed": 0},
+    "senderAndIncompleteHeaderExports": {"passed": 2, "failed": 0},
+    "submissionPreconditions": {"passed": 6, "failed": 0},
+    "javaPackageAndTests": {"passed": 134, "failed": 0},
+    "bootstrapRunnerAndActualPostgres": {"passed": 10, "failed": 0},
+    "ciScopeAndGuards": {"passed": 97, "failed": 0},
+    "deploymentGuards": {"passed": 8, "failed": 0},
+    "frontendAttachmentTests": {"passed": 10, "failed": 0},
+    "attachmentPayloadHttpRegression": {"passed": true, "isolatedFixtureOnly": true, "saveStatus": 200, "readStatus": 200, "payloadPreservedAcrossTwoReplays": true, "unchangedReplayAuditVerified": true},
+    "attachmentRustTestBuild": "Not completed: disk exhaustion, including a retry with stripped debug symbols. Its new payload assertions were also exercised against the real HTTP backend in the separate fixture DB; this is not a claim that the Rust test executable ran.",
+    "registryTools": {"run": 299, "passed": 298, "errors": 0, "skipped": 1},
+    "strictBackendFrontendPresaveDictionaryInventories": "passed",
+    "strictEditorContractsAllTwelvePages": "passed",
+    "frontendContractConsumerCheck": "passed",
+    "generatedEditorTestsCheck": "passed",
+    "fixtureBoundary": "Isolated logic tests use deterministic fixtures and test-only certificates; they are not evidence of regulator connectivity",
+    "setupCorrections": "Database tests were rerun on the intended small seeded regression DB: a seedless DB lacks test organizations, while a full actual-data copy exceeds audit tests' fixed 10000-row scan window"
+  },
+  "requirementsForAgencyTest": [
+    "Explicit target organization and regulator Test environment",
+    "Valid organization PKCS#12 private-key certificate and password via secure server-side storage",
+    "Regulator partner certificate, endpoint and AS2 identifiers",
+    "Registered Sender ID and Routing ID in the organization's Sender presave",
+    "A submission-ready case and authorization to send that case to the selected Test endpoint"
+  ],
+  "cleanup": {
+    "taskDatabaseCopiesAndRegressionFixtureDbRemoved": true,
+    "taskBackendAndGatewayStopped": true,
+    "failedTaskCompilerArtifactsRemoved": true,
+    "removedMaterialRecoverable": "Disposable DBs can be recreated from the unchanged source or explicit seed; compiler artifacts can be regenerated",
+    "privateEvidenceRetained": "/home/opc/e2br3/runtime-dev/release-check-20261129"
+  },
+  "limits": [
+    "Not a production deployment or a successful regulator submission",
+    "No new browser/Bombadil evidence generated in this task",
+    "Original running backend and Java process were not restarted",
+    "Only tests, registry mappings and generated API metadata changed; production validation and frozen SQL were not weakened",
+    "Verification results were recorded before commit and push; subsequent remote CI results are not covered"
+  ]
+}

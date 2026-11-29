@@ -316,12 +316,12 @@ class CanonicalUiInventoryTests(unittest.TestCase):
             if field['validLiteral'] is None or (field['invalidLiteral'] is None and not negative_not_applicable):
                 self.assertIn(field['identity'], self.document['coverage']['blockedExecutionFields'])
 
-    def test_explicit_contract_prerequisite_is_preserved_as_blocker(self):
+    def test_reaction_reference_requires_runtime_data_without_invented_literal(self):
         field = next(f for f in self.document['fields']
                      if normalized(f['frontendPath']) == 'drugs.drugReactionAssessments.reactionId')
-        blocker = next(b for b in field['executionBlockers']
-                       if b['kind'] == 'contract_execution_blocked')
-        self.assertEqual(field['contractMetadata']['execution']['reason'], blocker['reason'])
+        self.assertEqual('case-reaction', field['contractMetadata']['roundTripReference'])
+        self.assertIsNone(field['validLiteral'])
+        self.assertIn({'kind': 'missing_validLiteral'}, field['executionBlockers'])
         self.assertIn(field['identity'], self.document['coverage']['blockedExecutionFields'])
 
     def test_every_blocked_target_explains_its_missing_requirement(self):
@@ -357,7 +357,7 @@ class CanonicalUiInventoryTests(unittest.TestCase):
             blocker['kind'] for blocker in field['executionBlockers']})
         self.assertNotIn('constraint_blocked', {
             blocker['kind'] for blocker in field['executionBlockers']})
-        self.assertIn('contract_execution_blocked', {
+        self.assertIn('missing_validLiteral', {
             blocker['kind'] for blocker in field['executionBlockers']})
 
     def test_review_workflow_uses_existing_descriptor_without_scalar_payload(self):
@@ -380,8 +380,9 @@ class CanonicalUiInventoryTests(unittest.TestCase):
         field = next(f for f in self.document['fields'] if f['code'] == 'C.local.reportYear')
         self.assertEqual('not_applicable', field['required']['criterion'])
         self.assertIn('local_only', field['required']['reason'])
-        self.assertEqual('not_applicable', field['constraint']['status'])
-        self.assertTrue(field['constraint']['reason'])
+        self.assertEqual('verified', field['constraint']['status'])
+        self.assertEqual('LOCAL.REPORT_YEAR.FORMAT', field['constraint']['ruleCode'])
+        self.assertEqual('26', field['invalidLiteral'])
         self.assertNotIn({'kind': 'missing_invalidLiteral'}, field['executionBlockers'])
         self.assertEqual('NOT_RUN', field['executionEvidence'])
 

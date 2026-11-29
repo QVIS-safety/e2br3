@@ -87,7 +87,9 @@ pub struct ReporterPresave {
         source = '''
 return {
   reporterGivenName: data.reporterGivenName || "",
-  reporterGivenNameNullFlavor: toNullFlavor(data.reporterGivenNameNullFlavor),
+  reporterGivenNameNullFlavor: toNullFlavor(
+    data.reporterGivenNameNullFlavor,
+  ),
 };
 '''
         self.assertEqual(
@@ -129,6 +131,22 @@ importValue("messageHeader.messageReceiverIdentifier", batchReceiverIdentifier);
 '''
 
         self.assertFalse(extractor.transfer_spec_matches(source, batch_spec))
+
+    def test_study_array_transfer_requires_mapping_and_form_binding(self):
+        spec = next(spec for spec in extractor.TRANSFER_SPECS["study"]
+                    if spec.source_field == "registration_number")
+        mapping = '''
+const registrations = d.studyRegistrationNumbers.filter(r => !r.deleted);
+const importedRegistrations = registrations.map((registration) => ({
+  registrationNumber: registration.registrationNumber,
+}));
+'''
+        binding = 'importValue("studyInformation.studyRegistrationNumbers", importedRegistrations);'
+        self.assertTrue(extractor.transfer_spec_matches(mapping + binding, spec))
+        for source in (mapping, binding, mapping + binding.replace("importedRegistrations", "registrations"),
+                       mapping.replace("registration.registrationNumber", "registration.countryCode") + binding):
+            with self.subTest(source=source):
+                self.assertFalse(extractor.transfer_spec_matches(source, spec))
 
     def test_transfer_pattern_ignores_commented_assignments(self):
         narrative_spec = extractor.TRANSFER_SPECS["narrative"][0]

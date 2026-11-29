@@ -1,5 +1,47 @@
 [
   {
+    "id": "E.local.expectedness",
+    "e2br3_code": "E.local.expectedness",
+    "label": "Retired Reaction Expectedness",
+    "section": "E",
+    "authority": "ICH",
+    "status": "not_applicable",
+    "local_only": true,
+    "backend": {
+      "status": "not_applicable",
+      "evidence": "Reaction-level expectedness was removed from the model and frozen schema; drug-reaction expectedness remains separate."
+    },
+    "frontend": {
+      "status": "not_applicable",
+      "section": "reactions",
+      "field": "expectedness",
+      "evidence": "Retained only to identify a retired historical execution descriptor; there is no current Reaction expectedness input."
+    },
+    "action": "",
+    "notes": "Historical descriptor is not a current editable target or execution proof."
+  },
+  {
+    "id": "E.local.severity",
+    "e2br3_code": "E.local.severity",
+    "label": "Retired Reaction Severity",
+    "section": "E",
+    "authority": "ICH",
+    "status": "not_applicable",
+    "local_only": true,
+    "backend": {
+      "status": "not_applicable",
+      "evidence": "Reaction-level severity was removed from the model and frozen schema."
+    },
+    "frontend": {
+      "status": "not_applicable",
+      "section": "reactions",
+      "field": "severity",
+      "evidence": "Retained only to identify a retired historical execution descriptor; there is no current Reaction severity input."
+    },
+    "action": "",
+    "notes": "Historical descriptor is not a current editable target or execution proof."
+  },
+  {
     "id": "E.i.1.1a",
     "e2br3_code": "E.i.1.1a",
     "label": "Reaction/Event as Reported by the Primary Source",
@@ -213,7 +255,7 @@
     "label": "Derived Serious Event Flag",
     "section": "E",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "editor_page": "AE",
     "editor_status": "incomplete",
     "local_only": true,
@@ -225,11 +267,10 @@
       "evidence": "Reaction.serious stores the value derived by the database from E.i.3.1 and E.i.3.2 criteria."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "ReactionSeriousnessFields displays derived seriousness as text; only individual criteria are inputs.",
       "section": "reactions",
-      "field": "seriousness.serious",
-      "file": "../frontend/E2BR3-frontend/components/case-form/sections/SectionE.tsx",
-      "evidence": "SectionE displays seriousness derived from E.i.3.1 and E.i.3.2 criteria."
+      "field": "seriousness.serious"
     },
     "action": "No editable contract is required for this derived read-only value.",
     "notes": "The API ignores independent editor writes and the database derives this local value."

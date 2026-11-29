@@ -5,23 +5,19 @@
     "label": "Message Type",
     "section": "N",
     "authority": "ICH",
-    "status": "frontend_missing",
+    "status": "intentionally_unmapped",
     "backend": {
-      "status": "mapped",
-      "model": "MessageHeader",
-      "field": "message_type",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.message_type stores the message type value exported to /hl7:MCCI_IN200100UV01/hl7:name/@displayName."
+      "status": "not_applicable",
+      "evidence": "crates/libs/xml/src/export/sections/n.rs apply_section_n writes the fixed ichicsr message type."
     },
     "frontend": {
-      "status": "missing",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "messageType",
-      "file": "../frontend/E2BR3-frontend/lib/schemas/e2br3.ts",
-      "evidence": "Strict frontend inventory did not find a case-form input for this mapped frontend key; the value lives in the case form schema and is not exposed as an input."
+      "field": "messageType"
     },
-    "action": "Add a case-form input, or reclassify as not_applicable if the batch/message envelope is generated at transmission.",
-    "notes": "Batch/message envelope element; SectionC3 renders only N.1.5, N.2.r.1, N.2.r.2 and N.2.r.3 as editable message header inputs."
+    "action": "",
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.1.2",
@@ -29,23 +25,22 @@
     "label": "Batch Number",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "batch_number",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.batch_number stores the batch number."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.batch_number carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "batchNumber",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Outbound submission builds batchNumber and the message-header API persists it."
+      "field": "batchNumber"
     },
     "action": "",
-    "notes": "Outbound transport-envelope value generated on the submission surface, not in the case editor."
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.1.3",
@@ -53,23 +48,22 @@
     "label": "Batch Sender Identifier",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "batch_sender_identifier",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.batch_sender_identifier stores the batch sender identifier."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.batch_sender_identifier carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "batchSenderIdentifier",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Outbound submission builds batchSenderIdentifier and the message-header API persists it."
+      "field": "batchSenderIdentifier"
     },
     "action": "",
-    "notes": "Outbound transport-envelope value generated on the submission surface, not in the case editor."
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.1.4",
@@ -77,23 +71,22 @@
     "label": "Batch Receiver Identifier",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "batch_receiver_identifier",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.batch_receiver_identifier stores the batch receiver identifier."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.batch_receiver_identifier carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "batchReceiverIdentifier",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Outbound submission builds batchReceiverIdentifier and the message-header API persists it."
+      "field": "batchReceiverIdentifier"
     },
     "action": "",
-    "notes": "Outbound transport-envelope value generated on the submission surface, not in the case editor."
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.1.5",
@@ -101,23 +94,22 @@
     "label": "Date of Batch Transmission",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "batch_transmission_date",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.batch_transmission_date stores the batch transmission date."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.batch_transmission_date carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "batchTransmissionDate",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Export/submission preparation generates the batch transmission timestamp immediately before outbound XML creation."
+      "field": "batchTransmissionDate"
     },
     "action": "",
-    "notes": ""
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.2.r.1",
@@ -125,23 +117,22 @@
     "label": "Message Identifier",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "message_number",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.message_number stores the message identifier."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.message_number carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "messageNumber",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Export/submission preparation generates a fresh message identifier for the outbound transmission."
+      "field": "messageNumber"
     },
     "action": "",
-    "notes": "Outbound transport-envelope value; it is not editable in the case editor."
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.2.r.2",
@@ -149,23 +140,22 @@
     "label": "Message Sender Identifier",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "message_sender_identifier",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.message_sender_identifier stores N.2.r.2; validation/case/sections/n.rs validates ICH.N.2.r.2.REQUIRED against this field."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.message_sender_identifier carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "messageSenderIdentifier",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Export/submission preparation applies the sender routing identifier selected for the outbound authority."
+      "field": "messageSenderIdentifier"
     },
     "action": "",
-    "notes": ""
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.2.r.3",
@@ -173,23 +163,22 @@
     "label": "Message Receiver Identifier",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "message_receiver_identifier",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.message_receiver_identifier stores N.2.r.3; validation/case/sections/n.rs validates ICH.N.2.r.3.REQUIRED against this field."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.message_receiver_identifier carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "messageReceiverIdentifier",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Export/submission preparation applies the selected receiver routing identifier."
+      "field": "messageReceiverIdentifier"
     },
     "action": "",
-    "notes": ""
+    "notes": "Generated at export/submission; not stored with the case."
   },
   {
     "id": "N.2.r.4",
@@ -197,23 +186,22 @@
     "label": "Date of Message Creation",
     "section": "N",
     "authority": "ICH",
-    "status": "complete",
+    "status": "intentionally_unmapped",
     "editor_page": "N",
     "backend": {
       "status": "mapped",
-      "model": "MessageHeader",
+      "model": "OutboundMessageHeader",
       "field": "message_date",
-      "file": "crates/libs/lib-core/src/model/message_header.rs",
-      "evidence": "MessageHeader.message_date stores the message creation date exported to /hl7:MCCI_IN200100UV01/hl7:PORR_IN049016UV/hl7:creationTime/@value."
+      "file": "crates/libs/xml/src/export.rs",
+      "evidence": "OutboundMessageHeader.message_date carries the export-time envelope value used by crates/libs/xml/src/export/sections/n.rs."
     },
     "frontend": {
-      "status": "mapped",
+      "status": "not_applicable",
+      "evidence": "Export/submission owns the outbound envelope; no case-editor input or persisted message-header API.",
       "section": "messageHeader",
-      "field": "messageDate",
-      "file": "../frontend/E2BR3-frontend/app/(protected)/submission/message-header.ts",
-      "evidence": "Outbound submission generates messageDate and the message-header API persists it."
+      "field": "messageDate"
     },
     "action": "",
-    "notes": "Outbound transport-envelope value generated on the submission surface, not in the case editor."
+    "notes": "Generated at export/submission; not stored with the case."
   }
 ]

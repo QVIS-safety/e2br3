@@ -176,9 +176,9 @@ TRANSFER_SPECS = {
         TransferSpec("StudyPresave", "study_type_reaction_kr1", "StudyInformation", "study_type_reaction_kr1", (transfer_call("studyInformation.studyTypeReactionKr1", "d.studyTypeReactionKr1"),)),
         TransferSpec("StudyPresave", "fda_ind_number_occurred", "StudyInformation", "fda_ind_number_occurred", (transfer_call("studyInformation.fdaIndNumberOccurred", "d.fdaIndNumberOccurred"),)),
         TransferSpec("StudyPresave", "fda_pre_anda_number_occurred", "StudyInformation", "fda_pre_anda_number_occurred", (transfer_call("studyInformation.fdaPreAndaNumberOccurred", "d.fdaPreAndaNumberOccurred"),)),
-        TransferSpec("StudyPresaveRegistrationNumber", "registration_number", "StudyRegistrationNumber", "registration_number", (r"d\.studyRegistrationNumbers\.filter", value_assignment("registrationNumber", "registration.registrationNumber"), transfer_call("studyInformation.studyRegistrationNumbers.${index}.registrationNumber", "registration.registrationNumber"))),
-        TransferSpec("StudyPresaveRegistrationNumber", "country_code", "StudyRegistrationNumber", "country_code", (r"d\.studyRegistrationNumbers\.filter", value_assignment("countryCode", "registration.countryCode"), transfer_call("studyInformation.studyRegistrationNumbers.${index}.countryCode", "registration.countryCode"))),
-        TransferSpec("StudyPresaveFdaCrossReportedIndNumber", "ind_number", "StudyFdaCrossReportedInd", "ind_number", (r"d\.fdaCrossReportedIndNumbers\.filter", value_assignment("indNumber", "item.indNumber"), transfer_call("studyInformation.fdaCrossReportedIndNumbers.${index}.indNumber", "item.indNumber"))),
+        TransferSpec("StudyPresaveRegistrationNumber", "registration_number", "StudyRegistrationNumber", "registration_number", (r"registrations\s*=\s*d\.studyRegistrationNumbers\.filter", r"importedRegistrations\s*=\s*registrations\.map", value_assignment("registrationNumber", "registration.registrationNumber"), transfer_call("studyInformation.studyRegistrationNumbers", "importedRegistrations"))),
+        TransferSpec("StudyPresaveRegistrationNumber", "country_code", "StudyRegistrationNumber", "country_code", (r"registrations\s*=\s*d\.studyRegistrationNumbers\.filter", r"importedRegistrations\s*=\s*registrations\.map", value_assignment("countryCode", "registration.countryCode"), transfer_call("studyInformation.studyRegistrationNumbers", "importedRegistrations"))),
+        TransferSpec("StudyPresaveFdaCrossReportedIndNumber", "ind_number", "StudyFdaCrossReportedInd", "ind_number", (r"crossReportedInds\s*=\s*d\.fdaCrossReportedIndNumbers\.filter", r"importedInds\s*=\s*crossReportedInds\.map", value_assignment("indNumber", "item.indNumber"), transfer_call("studyInformation.fdaCrossReportedIndNumbers", "importedInds"))),
     ),
     "narrative": (
         TransferSpec("NarrativePresave", "case_narrative", "NarrativeInformation", "case_narrative", (transfer_call("narrative.caseNarrative", "d.caseNarrative"),)),
@@ -353,7 +353,7 @@ def extract_section_backend(root: Path, section: str) -> set[str]:
 def extract_reporter_transfer_source(source: str) -> set[tuple[str, str]]:
     pairs: set[tuple[str, str]] = set()
     for match in re.finditer(
-        r"(?P<target>[A-Za-z][A-Za-z0-9]*)\s*:\s*[^,\n]*?"
+        r"(?P<target>[A-Za-z][A-Za-z0-9]*)\s*:\s*[^,{}]*?"
         r"data\.(?P<source>[A-Za-z][A-Za-z0-9]*)",
         source,
     ):

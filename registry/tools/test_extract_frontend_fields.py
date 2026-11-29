@@ -36,6 +36,7 @@ class FrontendFieldExtractorTests(unittest.TestCase):
         )
         self.assertNotIn("patientInformation.gpMedicalRecordNumberId", keys)
         self.assertNotIn("reactions.id", keys)
+        self.assertNotIn("reactions.seriousnessCriteria", keys)
         self.assertNotIn(
             "safetyReportIdentification.fulfilExpeditedCriteriaNullFlavor", keys
         )

@@ -153,7 +153,7 @@ BACKEND_MODELS = {
     "NarrativeInformation": "crates/libs/lib-core/src/model/narrative.rs",
     "SenderDiagnosis": "crates/libs/lib-core/src/model/narrative.rs",
     "CaseSummaryInformation": "crates/libs/lib-core/src/model/narrative.rs",
-    "MessageHeader": "crates/libs/lib-core/src/model/message_header.rs",
+    "OutboundMessageHeader": "crates/libs/xml/src/export.rs",
 }
 IGNORED_BACKEND_FIELDS = {
     "id",
@@ -184,6 +184,7 @@ IGNORED_BACKEND_FIELDS = {
 # Plumbing that is only plumbing on one model. Kept out of IGNORED_BACKEND_FIELDS so
 # generic names like `status` stay tracked everywhere else.
 IGNORED_BACKEND_FIELDS_BY_MODEL = {
+    "DrugInformation": {"source_product_id"},
     "Case": {
         "organization_id",
         "dg_prd_key",

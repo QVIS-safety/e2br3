@@ -1818,11 +1818,29 @@
   },
   {
     "id": "C.local.sourceDocumentBase64",
+    "automatedTests": {
+      "backend": [
+        {
+          "file": "crates/services/web-server/tests/api_editor/pages/ci.generated.rs",
+          "test": "case_editor_contract_web::ci::relations::source_document_delete_hides_the_target"
+        }
+      ],
+      "frontend": [
+        {
+          "file": "__tests__/case-form/attachment-pending-save.test.tsx",
+          "test": "saves the selected file after the read has committed"
+        },
+        {
+          "file": "__tests__/case-form/source-document-table.test.tsx",
+          "test": "shows the structured attachment-content error beside the file input"
+        }
+      ]
+    },
     "e2br3_code": "C.local.sourceDocumentBase64",
     "label": "Source Document Payload",
     "section": "C",
     "authority": "ICH",
-    "status": "frontend_missing",
+    "status": "complete",
     "local_only": true,
     "backend": {
       "status": "mapped",
@@ -1832,13 +1850,13 @@
       "evidence": "SourceDocument.source_document_base64 stores the base64 payload of the app-local attachment."
     },
     "frontend": {
-      "status": "missing",
+      "status": "mapped",
       "section": "sourceDocuments",
       "field": "sourceDocumentBase64",
-      "file": "../frontend/E2BR3-frontend/components/case-form/sections/SectionC1.tsx",
-      "evidence": "Strict frontend inventory did not find a case-form input for this mapped frontend key; SectionC1 derives it from the selected file via setValue."
+      "file": "../frontend/E2BR3-frontend/app/(protected)/[authority]/case/[id]/detail/CI/components/SourceDocumentsTable.tsx",
+      "evidence": "SourceDocumentsTable binds sourceDocuments[index].sourceDocumentBase64; useSectionC1FileAttachments fills it from the selected file."
     },
-    "action": "Keep this as file-derived ED metadata, or expose it if it ever needs editing.",
+    "action": "",
     "notes": "App-local attachment payload stored in the SourceDocument table. XML ED attribute of the app-local sourceDocuments[] upload row, not a separate ICH data element."
   },
   {

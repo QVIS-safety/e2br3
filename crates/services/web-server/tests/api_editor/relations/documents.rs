@@ -33,7 +33,7 @@ pub(crate) async fn source_document_delete_hides_the_target(
 		&uri,
 		json!({"authorities":["ich"],"rows":{
 			"otherCaseIdentifiers":[{"sequenceNumber":1,"source":null,"caseIdentifier":null}],
-			"sourceDocuments":[{"sequenceNumber":1,"sourceDocumentName":"DOC","deleted":false}]
+			"sourceDocuments":[{"sequenceNumber":1,"sourceDocumentName":"DOC","sourceDocumentBase64":"cGRm","deleted":false}]
 		}}),
 	)
 	.await?;
@@ -41,6 +41,7 @@ pub(crate) async fn source_document_delete_hides_the_target(
 	let (status, saved) = get_json(&app, &cookie, &uri).await?;
 	assert_eq!(status, StatusCode::OK, "{saved}");
 	let doc = &saved["rows"]["sourceDocuments"][0];
+	assert_eq!(doc["sourceDocumentBase64"], "cGRm");
 	let doc_id = doc["id"].clone();
 	let replay = json!({"sourceDocuments":[{"id":doc_id,"sourceDocumentName":"DOC","deleted":false}]});
 	let replay_audits = super::case_audit_ids(&mm, &ctx, &id).await?;
@@ -61,6 +62,7 @@ pub(crate) async fn source_document_delete_hides_the_target(
 		assert_eq!(rows.len(), 1);
 		assert_eq!(rows[0]["id"], doc_id);
 		assert_eq!(rows[0]["sourceDocumentName"], "DOC");
+		assert_eq!(rows[0]["sourceDocumentBase64"], "cGRm");
 		assert_eq!(super::case_audit_ids(&mm, &ctx, &id).await?, replay_audits);
 	}
 	for rows in [json!({}), json!({"sourceDocuments":[]})] {

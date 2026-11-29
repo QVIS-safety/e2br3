@@ -158,10 +158,9 @@ class RegistryValidatorTests(unittest.TestCase):
             if row["id"] not in export_codes:
                 continue
             self.assertNotIn("editor_page", row)
-            self.assertIn(
-                "app/(protected)/submission/message-header.ts",
-                row["frontend"]["file"],
-            )
+            self.assertEqual("not_applicable", row["frontend"]["status"])
+            self.assertEqual("OutboundMessageHeader", row["backend"]["model"])
+            self.assertEqual("crates/libs/xml/src/export.rs", row["backend"]["file"])
 
 
 
@@ -1475,6 +1474,8 @@ pub struct SafetyReportIdentification {
         self.assertEqual({"SafetyReportIdentification.transmission_date"}, keys)
 
     def test_backend_inventory_ignores_plumbing_only_on_the_owning_model(self):
+        self.assertTrue(validate.should_ignore_backend_field("DrugInformation", "source_product_id"))
+        self.assertFalse(validate.should_ignore_backend_field("Reaction", "source_product_id"))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source_dir = root / "crates/libs/lib-core/src/model"
@@ -1512,7 +1513,7 @@ pub struct Reaction {
 
         result = validate.validate_registry(
             registry_root,
-            backend_models={"MessageHeader": "crates/libs/lib-core/src/model/message_header.rs"},
+            backend_models={"OutboundMessageHeader": "crates/libs/xml/src/export.rs"},
         )
 
         self.assertEqual([], result.errors)

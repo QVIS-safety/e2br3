@@ -103,8 +103,7 @@ class EditorContractWebTestGeneratorTests(unittest.TestCase):
                 outputs["DG"],
             )
             self.assertIn('field_contract_test!(g_k_local_sourceproductpresaveid, "G.k.local.sourceProductPresaveId");', outputs["DG"])
-            self.assertIn('field_contract_test!(n_1_5, "N.1.5");', outputs["N"])
-            self.assertEqual(8, outputs["N"].count("field_contract_test!("))
+            self.assertNotIn("N", outputs)
 
     def test_rejects_blocked_field_without_reason(self):
         fields = [{"code": "G.k.9.i.1", "execution": {"status": "blocked"}}]
