@@ -64,6 +64,7 @@ Case 초안은 Section N을 저장하지 않는다. export와 submission은 Case
 
 ### 조직별 발신·수신 ID
 
+<a id="as2-profiles"></a>
 ### AS2 profiles
 
 `GET /api/organizations/{id}/as2-profiles`는 `organization.read` 권한으로

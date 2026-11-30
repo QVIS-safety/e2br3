@@ -82,7 +82,6 @@ crates/services/web-server/tests/api_editor/pages/dh.generated.rs	web-server::ap
 crates/services/web-server/tests/api_editor/pages/dm.generated.rs	web-server::api_editor	생성된 실행 등록	DM registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	140	8	87	0
 crates/services/web-server/tests/api_editor/pages/lb.generated.rs	web-server::api_editor	생성된 실행 등록	LB registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	57	6	14	0
 crates/services/web-server/tests/api_editor/pages/lr.generated.rs	web-server::api_editor	생성된 실행 등록	LR registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	31	3	3	0
-crates/services/web-server/tests/api_editor/pages/n.generated.rs	web-server::api_editor	생성된 실행 등록	N registry의 8개 header 필드 검사 실행 등록; 전용 REST API 사용	21	0	8	0
 crates/services/web-server/tests/api_editor/pages/nr.generated.rs	web-server::api_editor	생성된 실행 등록	NR registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	51	6	8	0
 crates/services/web-server/tests/api_editor/pages/rp.generated.rs	web-server::api_editor	생성된 실행 등록	RP registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	62	4	29	0
 crates/services/web-server/tests/api_editor/pages/sd.generated.rs	web-server::api_editor	생성된 실행 등록	SD registry의 scalar 및 behavior 검사 실행 등록; 검사 구현은 fields/rows/relations/audit 공유	45	1	27	0
