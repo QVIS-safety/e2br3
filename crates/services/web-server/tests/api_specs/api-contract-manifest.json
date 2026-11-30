@@ -48,7 +48,7 @@
     "crates/libs/lib-web/src/middleware/mw_db_ctx.rs": "6f1f95f7b14ecf78b43c9205fefb067f0ade97409f62a19d4337126678a873bd",
     "crates/libs/lib-web/src/middleware/mw_res_map.rs": "dddf75d1b1852ff5d7c28be01b959e24495ffe26ec3ee5bb31b2c0c096f71ced",
     "crates/libs/xml/src/types.rs": "2cba32adecc06ec8408518a5399a97409e62328a6bf082e7a65ab7f5c48f79f5",
-    "crates/services/web-server/src/lib.rs": "5160f4e4d6fa74877e2627f556f5baca61309a088ee219b2a116ff2270fcc2f6",
+    "crates/services/web-server/src/lib.rs": "a5b5193e81e912a94b7209d385b4086119512e1b722c3032f05ff7c5206c442f",
     "crates/services/web-server/src/submission/types.rs": "15c314cbd19dd37a37ad71e0bbae75d448d7b452fb39bc6eb50143dcb53a6fea",
     "crates/services/web-server/src/web/rest/admin_settings_rest.rs": "bfcb33bc269dca453c385d373aa91263a7788143fde79285c724ea37d22d3f0d",
     "crates/services/web-server/src/web/rest/app_branding_rest.rs": "bf871e471e0a2486b1b5edf5fd8e95f8c1b5d98bf03711bb5e4c46c3f34cc36e",
@@ -86,7 +86,6 @@
     "crates/services/web-server/src/web/rest/drug_rest.rs": "2308d4030fd54e0cb321d9ae5f7a20111b453e6771978a5fbb64fe2e563eb7d7",
     "crates/services/web-server/src/web/rest/drug_sub_rest.rs": "61aa29944e80642a8fb16f2da11768e27609942db7834b74556910c2fbaa924d",
     "crates/services/web-server/src/web/rest/import_rest.rs": "b231949abaf2e26ffb1a55b57a2398a99f0f28c387852eb07d6d083e06b1d527",
-    "crates/services/web-server/src/web/rest/mod.rs": "30f7ac02ed7b148cd8aa2599b7a351d41b0f1087b1c25fe7dafdb57ff20afccd",
     "crates/services/web-server/src/web/rest/narrative_rest.rs": "a429fa29680908e7c91913435a00777126ce131487507b3d8c46dd425850f346",
     "crates/services/web-server/src/web/rest/narrative_sub_rest.rs": "0bc9725597b2518ebf7bd8141c00c14aa2b4ac9562f66dc24ed292b89e07eab6",
     "crates/services/web-server/src/web/rest/organization_rest.rs": "22d74d4c9fc1e3a566e730e1cf9bcfcded999710edbddbbcc45d9676b4fca627",
@@ -118,13 +117,13 @@
     "crates/services/web-server/src/web/rest/user_rest/handlers.rs": "22c18364de580659e02bcfa338557619f99c634995404cdce5250ad3fe54b091",
     "crates/services/web-server/src/web/routes_internal.rs": "657b8dab524cdfeb376a6b752b099deaf04f67e7ce41d23077574a41f95d2aca",
     "crates/services/web-server/src/web/routes_login.rs": "7a70c1a8942d26c0069769527182058531e90e4f932366b4808f253ff7f1f9c9",
-    "crates/services/web-server/src/web/routes_rest.rs": "16fe850485e5227392cc8fcfdae745e55461a1a3c4a4383b956e20eed1bc99b6",
+    "crates/services/web-server/src/web/routes_rest.rs": "e88d9d71e77fecfd2bd1223c2463622a789d130935e4a3c92a1d8cbc09fd23c9",
     "crates/services/web-server/tests/api_administration/admin_settings/appendices_web.rs": "044777270f71bfce6abfe36a83ec9e97a9bfd0f84fb31b5c650e4eabd3dca501",
     "crates/services/web-server/tests/api_administration/admin_settings/audit_web.rs": "8a56581d78fac0a1500e4d23d50454bc7337c7a83f2f8defd1ac58c4c1ad7b45",
     "crates/services/web-server/tests/api_administration/admin_settings/notices_web.rs": "5575350075077ede9c5a6df91a073d257dc520719f0d73081ad325c59b9da965",
     "crates/services/web-server/tests/api_administration/admin_settings/settings_web.rs": "3fea826850f0c0da6134d5e887ad773bee877bee482592449be970974d842f9c",
     "crates/services/web-server/tests/api_administration/admin_settings/workflow_web.rs": "ea1a6a14516babaa88f48b59fef88e7c16ce9d4aac37d4e58e8d78c7e4d7ae59",
-    "crates/services/web-server/tests/api_administration/app_branding_web.rs": "0b32bb70bc30d3483cfb7b35514cfff2e200ff292a4df863e51307c1ac378c30",
+    "crates/services/web-server/tests/api_administration/app_branding_web.rs": "53be4eb67e33f3c2f20d2d06e3bf508fb731383b6b5d43a566bc74515c1d8890",
     "crates/services/web-server/tests/api_administration/audit_web.rs": "005f6b7ce8372d9120c853f335533c2456185664a6a830036f7c23af67e30158",
     "crates/services/web-server/tests/api_administration/error_mapping_web.rs": "0ccda51df05431dbc53e9970b6267dd89c42b1ded7a0511b6a38eadcf17dba27",
     "crates/services/web-server/tests/api_administration/health_web.rs": "d2f8df9e7fd480c0e1ec26c067f8d77f8842169be356bd74e28978fd004b4c63",
@@ -216,10 +215,10 @@
     "crates/services/web-server/tests/api_presave/sender_web.rs": "e6b2b13afc805c8ef57a6c0af750bae13a09d0fc4e5914c4662252695d77b9bd",
     "crates/services/web-server/tests/api_presave/study_children_create_web.rs": "4573a73f03582f2bdb5e85b0c75925be7b9a2a575afbb7812ca6f467ef9a0e58",
     "crates/services/web-server/tests/api_presave/study_web.rs": "48b58696508b4053f017d6394e037df0b6bbbaac98aeab220dab80a689b7d059",
-    "crates/services/web-server/tests/api_specs/administration.md": "8c0b465873339173ff79959dffb493c64c23fc69010b5d00a87ced58427f38e0",
+    "crates/services/web-server/tests/api_specs/administration.md": "6d9bcd1146630f5953662c2896fb5701fd78fdfbb5547edc4b79ba6b2c53a5bd",
     "crates/services/web-server/tests/api_specs/cases.md": "115faa1ba86e0a7226d75b9f9fa95f046a222943df7d92a23e2415cb30ac4ebb",
-    "crates/services/web-server/tests/api_specs/check_api_contract_manifest.py": "16aaeaf918dbc79ddcbf4cf8115e356dc1a3ea653c84dab1c5c5b0894023f924",
-    "crates/services/web-server/tests/api_specs/coverage.tsv": "98c62b6793d3a7466bb102507f11ea4bd09e34f4c8261e679731ea0d71898ff4",
+    "crates/services/web-server/tests/api_specs/check_api_contract_manifest.py": "7a2f156bbe9dd2a9d179ca7499fb6770a498864e4b0c4ba660e0f0f9dfdb480f",
+    "crates/services/web-server/tests/api_specs/coverage.tsv": "c0d7f46e5a42b46b7e51d824a72a14161b4e0fdc034ecb6d89844a801d0a5763",
     "crates/services/web-server/tests/api_specs/editor.md": "dc9999a750b61bab2214528980ad7ac7fd106b485eb698ffe71ea72419db9f5a",
     "crates/services/web-server/tests/api_specs/export.md": "fc7ebe38716a3295bac2f5459cfc410fa8a5214580e85a11d21dde3c7f5e7a76",
     "crates/services/web-server/tests/api_specs/import.md": "87dce84f03ae248763a5f4ea08354757e5c60f253bbfcdce951d49d1a0481c19",
@@ -238,8 +237,8 @@
     "crates/services/web-server/tests/api_terminology/releases.rs": "faab552ad385a4e33551057ca5e44557d3d5b719ced1c353fdd94be48e780885",
     "crates/services/web-server/tests/api_terminology/search.rs": "dcf605c8a536f455ba6b5194f14f278b1d627fc57b08b2a62be2d05211f48055",
     "crates/services/web-server/tests/authz/authentication_web.rs": "e20af952d91d07b3c01b2a90d718ce0b49430d2aead21ad01fe4e3bf04987e2d",
-    "crates/services/web-server/tests/authz/protected_route_inventory.rs": "54285c501faccb8305d322df6139638dc42ad1feccd3e2e4bea352299a62a4e6",
-    "crates/services/web-server/tests/authz/protected_route_inventory.snapshot": "2fca4360724c6103419a660d8c451ffff47519008ccc5586481f513f325d325f",
+    "crates/services/web-server/tests/authz/protected_route_inventory.rs": "89969607bc5cb431c177b253ec3dddff30e1971f8ae7bbf54155ae288ddd95e4",
+    "crates/services/web-server/tests/authz/protected_route_inventory.snapshot": "70574c4c8ac9af2aafc1b7848ed88d1886c7795936662db6d807e5afebf52875",
     "crates/services/web-server/tests/authz/rbac_audit.rs": "f777441279a8b037d4856486304910f05f4385a5310f90f8e909b28f6da585a8",
     "crates/services/web-server/tests/authz/rbac_cases.rs": "8b406f5077afdc556f64320823bd99c603897315b4299537f1336739a8810072",
     "crates/services/web-server/tests/authz/rbac_organizations.rs": "c6677da87decd53362eb48f7238c7b203492b32346faf4c0d037514ef644af45",
@@ -265,7 +264,7 @@
       ]
     },
     "api-auth-db-context": {
-      "meaning": "/api routes require an authenticated DB context; handler extractors and authorization helpers add operation-specific checks.",
+      "meaning": "/api routes except public branding require an authenticated DB context; handler extractors and authorization helpers add operation-specific checks.",
       "refs": [
         {
           "source": "crates/services/web-server/src/lib.rs",
@@ -1383,18 +1382,18 @@
     {
       "method": "GET",
       "path": "/api/app/branding",
-      "handler": "app_branding_rest::get_app_branding",
+      "handler": "web::rest::app_branding_rest::get_app_branding",
       "route": {
-        "source": "crates/services/web-server/src/web/rest/mod.rs",
-        "line": 74
+        "source": "crates/services/web-server/src/lib.rs",
+        "line": 92
       },
       "coverage": {
         "method": "GET",
         "path": "/api/app/branding",
         "status": "asserted",
         "spec": "administration.md#get-api-app-branding",
-        "evidence": "tests/api_administration/app_branding_web.rs::test_app_branding_uses_default_name_without_e2br3;tests/api_administration/app_branding_web.rs::test_app_branding_uses_configured_name",
-        "gaps": "인증 누락·빈 환경값 분기 미단언",
+        "evidence": "tests/api_administration/app_branding_web.rs::test_app_branding_is_public_without_exposing_protected_routes;tests/api_administration/app_branding_web.rs::test_app_branding_rejects_missing_or_blank_names",
+        "gaps": "-",
         "source": {
           "source": "crates/services/web-server/tests/api_specs/coverage.tsv",
           "line": 66
@@ -1414,9 +1413,7 @@
       "declared_response": "Result<Json<DataRestResult<AppBranding>>>",
       "shared_contract_refs": [
         "root-request-context",
-        "result-error-map",
-        "api-auth-db-context",
-        "api-csrf-origin"
+        "result-error-map"
       ],
       "type_resolution_source": "crates/services/web-server/src/web/rest/app_branding_rest.rs",
       "dynamic_value_note": null,
@@ -53799,7 +53796,7 @@
         "kind": "direct",
         "declaration": {
           "source": "crates/services/web-server/src/lib.rs",
-          "line": 153
+          "line": 158
         },
         "signature": "async fn health() -> StatusCode",
         "name": "health"

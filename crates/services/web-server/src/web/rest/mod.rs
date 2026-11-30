@@ -41,8 +41,6 @@ pub mod terminology_rest;
 mod routes;
 pub use routes::*;
 
-use axum::routing::get;
-use axum::Router;
 use lib_core::authorization::{
 	AuthorizationContext, ContextActionId, PolicyRegistry,
 };
@@ -67,9 +65,4 @@ pub(crate) fn registered_context_action<C: AuthorizationContext>(
 			))
 			.into(),
 		})
-}
-
-/// Routes for /api/app
-pub fn routes_app() -> Router {
-	Router::new().route("/app/branding", get(app_branding_rest::get_app_branding))
 }

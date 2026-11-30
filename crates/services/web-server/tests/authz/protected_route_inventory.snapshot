@@ -59,7 +59,6 @@ DELETE /api/presaves/studies/{study_id}/reporters/{id}
 GET /api/admin/permission-profiles
 GET /api/admin/permission-profiles/{id}
 GET /api/admin/settings
-GET /api/app/branding
 GET /api/audit-logs
 GET /api/audit-logs/by-record/{table_name}/{record_id}
 GET /api/audit-logs/verify-integrity

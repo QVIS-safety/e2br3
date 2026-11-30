@@ -38,7 +38,6 @@ fn protected_inventory_has_no_duplicate_method_path() {
 fn protected_inventory_covers_every_api_route_family() {
 	let routes_rest = include_str!("../../src/web/routes_rest.rs");
 	let expected_families = [
-		"routes_app",
 		"routes_cases",
 		"routes_organizations",
 		"routes_users",

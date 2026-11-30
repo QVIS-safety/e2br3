@@ -204,9 +204,9 @@
 <a id="get-api-app-branding"></a>
 ### `GET /api/app/branding` — asserted
 
-- 인증된 `/api` 경로다. 응답은 `200 {"data":{"appName":"...","appShortName":"..."}}`.
-- 소스 기본값은 `QVIS Safety`; `E2BR3_APP_NAME`, `E2BR3_APP_SHORT_NAME`의 trim된 비어 있지 않은 값을 사용한다.
-- 기본값과 설정값은 [`app_branding_web.rs`](../api_administration/app_branding_web.rs)에서 직접 단언된다. 빈 문자열 fallback과 인증 누락은 이 경로 전용 테스트에서 단언되지 않는다.
+- 로그인 화면에서도 사용하는 공개 읽기 경로다. 응답은 `200 {"data":{"appName":"...","appShortName":"..."}}`이며 이름 두 개만 공개한다.
+- `E2BR3_APP_NAME`, `E2BR3_APP_SHORT_NAME`이 유일한 이름 설정이다. trim 후 누락·빈 값이면 `503 CONFIGURATION_ERROR`를 반환하며 기본 이름으로 대체하지 않는다.
+- 공개 조회·응답 필드·다른 REST 경로의 인증 유지·누락 및 빈 설정 오류는 [`app_branding_web.rs`](../api_administration/app_branding_web.rs)에서 단언한다.
 
 ## 감사 조회
 

@@ -88,6 +88,11 @@ pub fn app(mm: ModelManager) -> Result<Router, lib_utils::envs::Error> {
 
 	Ok(Router::new()
 		.route("/health", get(health))
+		// Public names are needed before login; all other REST routes stay protected.
+		.route(
+			"/api/app/branding",
+			get(web::rest::app_branding_rest::get_app_branding),
+		)
 		.nest("/auth/v1", routes_login)
 		.nest("/api", routes_rest)
 		.nest("/internal", routes_internal)

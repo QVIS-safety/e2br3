@@ -18,6 +18,7 @@ REPO = HERE.parents[4]
 WEB = REPO / "crates/services/web-server"
 OUT = HERE / "api-contract-manifest.json"
 BASELINE_COMMIT = "2727d980eca51c00bfc1c0220ba71d69c642a071"
+PUBLIC_API_ROUTES = {"GET /api/app/branding"}
 PRIMITIVES = {
 	"bool", "char", "f32", "f64", "i8", "i16", "i32", "i64", "i128",
 	"isize", "str", "u8", "u16", "u32", "u64", "u128", "usize", "String",
@@ -223,7 +224,11 @@ def routes() -> list[dict]:
 	keys = [(r["method"], r["path"]) for r in records]
 	if len(keys) != len(set(keys)): raise ValueError("duplicate route method/path")
 	protected = set((WEB / "tests/authz/protected_route_inventory.snapshot").read_text().splitlines())
-	actual = {f'{r["method"]} {r["path"]}' for r in records if r["path"].startswith("/api/")}
+	public = {f'{r["method"]} {r["path"]}' for r in records
+		if r["path"].startswith("/api/") and r["route"]["source"] == rel(root_source)}
+	if public != PUBLIC_API_ROUTES:
+		raise ValueError(f"public API route mismatch: {sorted(public)}")
+	actual = {f'{r["method"]} {r["path"]}' for r in records if r["path"].startswith("/api/")} - PUBLIC_API_ROUTES
 	if actual != protected:
 		raise ValueError(f"protected snapshot mismatch: missing={sorted(protected-actual)}, extra={sorted(actual-protected)}")
 	return sorted(records, key=lambda r: (r["path"], r["method"]))
@@ -803,7 +808,7 @@ def shared_contracts() -> dict:
 			"refs": [{"source": "crates/services/web-server/src/lib.rs", "line": 88}, {"source": "crates/libs/lib-web/src/middleware/mw_res_map.rs", "line": 170}],
 		},
 		"api-auth-db-context": {
-			"meaning": "/api routes require an authenticated DB context; handler extractors and authorization helpers add operation-specific checks.",
+			"meaning": "/api routes except public branding require an authenticated DB context; handler extractors and authorization helpers add operation-specific checks.",
 			"refs": [{"source": "crates/services/web-server/src/lib.rs", "line": 76}, {"source": "crates/libs/lib-web/src/middleware/mw_db_ctx.rs", "line": 8}],
 		},
 		"api-csrf-origin": {
@@ -852,7 +857,7 @@ def build_manifest() -> dict:
 		for param in wire: seeds.append((param["type"], context))
 		seeds.append((response, context))
 		refs = ["root-request-context", "result-error-map"]
-		if route["path"].startswith("/api/"):
+		if route["path"].startswith("/api/") and f'{route["method"]} {route["path"]}' not in PUBLIC_API_ROUTES:
 			refs.extend(["api-auth-db-context", "api-csrf-origin"])
 		elif route["path"].startswith("/auth/v1/"): refs.append("login-context")
 		elif route["path"].startswith("/internal/"): refs.append("internal-handler-auth")
