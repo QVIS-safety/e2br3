@@ -218,7 +218,7 @@
     "crates/services/web-server/tests/api_specs/administration.md": "6d9bcd1146630f5953662c2896fb5701fd78fdfbb5547edc4b79ba6b2c53a5bd",
     "crates/services/web-server/tests/api_specs/cases.md": "115faa1ba86e0a7226d75b9f9fa95f046a222943df7d92a23e2415cb30ac4ebb",
     "crates/services/web-server/tests/api_specs/check_api_contract_manifest.py": "7a2f156bbe9dd2a9d179ca7499fb6770a498864e4b0c4ba660e0f0f9dfdb480f",
-    "crates/services/web-server/tests/api_specs/coverage.tsv": "37dcb68713f2c01a17ed0604e7a6f4527631a2bc6f458563d93b23ce4c008c90",
+    "crates/services/web-server/tests/api_specs/coverage.tsv": "00fe41931e324c764c978680b8b4d7f0da312733875da8e63cf755d7c3fd40d2",
     "crates/services/web-server/tests/api_specs/editor.md": "dc9999a750b61bab2214528980ad7ac7fd106b485eb698ffe71ea72419db9f5a",
     "crates/services/web-server/tests/api_specs/export.md": "fc7ebe38716a3295bac2f5459cfc410fa8a5214580e85a11d21dde3c7f5e7a76",
     "crates/services/web-server/tests/api_specs/import.md": "87dce84f03ae248763a5f4ea08354757e5c60f253bbfcdce951d49d1a0481c19",
@@ -28887,7 +28887,7 @@
         "path": "/api/cases/{case_id}/reactions/{id}",
         "status": "asserted",
         "spec": "cases.md#clinical",
-        "evidence": "tests/api_cases/subresources/reaction.rs::test_reaction_supports_ae_common_and_mfds_device_fields;tests/api_submission/validation.rs::test_unavailable_meddra_allows_save_but_blocks_export_and_submission;tests/api_cases/subresources/lifecycle_general.rs::general_case_rows_enforce_scope_permission_lock_lifecycle_and_audit",
+        "evidence": "tests/api_cases/subresources/reaction.rs::test_reaction_supports_ae_common_and_mfds_device_fields;tests/api_submission/validation.rs::test_unavailable_meddra_allows_save_and_export_but_blocks_submission;tests/api_cases/subresources/lifecycle_general.rs::general_case_rows_enforce_scope_permission_lock_lifecycle_and_audit",
         "gaps": "runtime NOT_RUN; 선택된 필드의 lifecycle·ID·권한/소속·잠금·감사 assertion. 전체 필드 경계·전체 권한 조합·동시성·응답 유실 재시도 미검증; 세부 범위는 row-lifecycle.tsv",
         "source": {
           "source": "crates/services/web-server/tests/api_specs/coverage.tsv",
@@ -39474,8 +39474,8 @@
         "path": "/api/import/xml/validate",
         "status": "asserted",
         "spec": "import.md#validation",
-        "evidence": "tests/authz/protected_route_inventory.rs::protected_inventory_matches_checked_in_snapshot;tests/api_import/validation_web.rs::xml_validation_reports_valid_malformed_and_xsd_invalid_without_writes",
-        "gaps": "runtime NOT_RUN; valid 200 ok/root/errors, malformed 400 XML 오류, XSD-invalid 200 ok=false/errors 및 cases·xml_import_history count 불변을 단언; 용량 boundary·권한 거절은 미검증",
+        "evidence": "tests/authz/protected_route_inventory.rs::protected_inventory_matches_checked_in_snapshot;tests/api_import/validation_web.rs::xml_validation_reports_valid_malformed_and_unsupported_root_without_writes",
+        "gaps": "runtime NOT_RUN; valid 200 ok/root/errors, malformed 400 XML 오류, unsupported-root 200 ok=false/errors 및 cases·xml_import_history count 불변을 단언; 용량 boundary·권한 거절은 미검증",
         "source": {
           "source": "crates/services/web-server/tests/api_specs/coverage.tsv",
           "line": 362
