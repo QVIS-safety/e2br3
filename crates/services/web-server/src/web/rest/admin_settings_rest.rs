@@ -1153,7 +1153,7 @@ pub async fn update_admin_settings(
 	ctx_w: CtxW,
 	snapshot: AuthorizationSnapshotW,
 	Json(payload): Json<
-		lib_rest_core::rest_params::ParamsForUpdate<AdminSettingsUpdateBody>,
+		lib_rest_core::rest_params::ParamsForUpdate<Value>,
 	>,
 ) -> Result<(StatusCode, Json<AdminSettingsPayload>)> {
 	let ctx = ctx_w.0;
@@ -1162,8 +1162,15 @@ pub async fn update_admin_settings(
 			let existing = AdminSettingsBmc::get(ctx, mm, SETTINGS_KEY)
 				.await
 				.map_err(Error::Model)?;
-			let value =
-				payload_to_value(ctx, mm, existing.as_ref(), &payload.data).await?;
+			let mut data = payload.data;
+			if let Some(rows) = data.pointer_mut("/workflow/statuses") {
+				let stored = existing.as_ref().and_then(|value| value.pointer("/workflow/statuses"))
+					.ok_or_else(|| Error::BadRequest { message: "stored workflow statuses are required".into() })?;
+				super::write_contract::preserve_omitted_row_fields(rows, stored, "name")?;
+			}
+			let data: AdminSettingsUpdateBody = serde_json::from_value(data)
+				.map_err(|_| Error::BadRequest { message: "invalid settings update".into() })?;
+			let value = payload_to_value(ctx, mm, existing.as_ref(), &data).await?;
 			let updated_by: Option<Uuid> = Some(ctx.user_id());
 			AdminSettingsBmc::upsert(ctx, mm, SETTINGS_KEY, &value, updated_by)
 				.await
@@ -1181,14 +1188,14 @@ pub async fn update_admin_notices(
 	ctx_w: CtxW,
 	snapshot: AuthorizationSnapshotW,
 	Json(payload): Json<
-		lib_rest_core::rest_params::ParamsForUpdate<AdminNoticesUpdateBody>,
+		lib_rest_core::rest_params::ParamsForUpdate<Value>,
 	>,
 ) -> Result<(StatusCode, Json<AdminNoticesPayload>)> {
 	let ctx = ctx_w.0;
 	with_authorized_notice_update(&ctx, &snapshot, &mm, move |ctx, mm| {
 		Box::pin(async move {
 			let expected_revision =
-				payload.data.revision.as_deref().ok_or_else(|| {
+				payload.data.get("revision").and_then(Value::as_str).ok_or_else(|| {
 					Error::BadRequest {
 					message: "notice revision is required; reload notices before saving"
 						.to_string(),
@@ -1204,8 +1211,14 @@ pub async fn update_admin_notices(
 						.to_string(),
 				});
 			}
+			let mut data = payload.data;
+			let stored = serde_json::to_value(load_notices(ctx, mm).await?)?;
+			let rows = data.get_mut("notices").ok_or_else(|| Error::BadRequest { message: "notices are required".into() })?;
+			super::write_contract::preserve_omitted_row_fields(rows, &stored, "id")?;
+			let data: AdminNoticesUpdateBody = serde_json::from_value(data)
+				.map_err(|_| Error::BadRequest { message: "invalid notices update".into() })?;
 			let writer = current_user_email(ctx, mm, ctx.user_id()).await?;
-			let notices = normalize_notices(payload.data.notices, writer)?;
+			let notices = normalize_notices(data.notices, writer)?;
 			let values = notices
 				.iter()
 				.map(serde_json::to_value)

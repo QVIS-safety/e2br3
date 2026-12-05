@@ -45,11 +45,64 @@ pub fn deserialize_clearable_text<'de, D>(
 where
 	D: serde::Deserializer<'de>,
 {
-	// Serde skips this function for an omitted field. An explicit JSON null is
-	// represented as blank so the same clear-field path handles null and blanks.
+	// Only JSON null may produce the internal clear marker; omitted fields stay untouched.
 	match Option::<String>::deserialize(deserializer)? {
+		Some(value) if value.trim().is_empty() => Err(serde::de::Error::custom(
+			"blank patch values are not allowed; use null to erase a value",
+		)),
 		Some(value) => Ok(Some(value)),
 		None => Ok(Some(String::new())),
+	}
+}
+
+pub fn deserialize_patch_text<'de, D>(
+	deserializer: D,
+) -> std::result::Result<Option<Option<String>>, D::Error>
+where
+	D: serde::Deserializer<'de>,
+{
+	let value = Option::<String>::deserialize(deserializer)?;
+	if value.as_deref().is_some_and(|text| text.trim().is_empty()) {
+		return Err(serde::de::Error::custom(
+			"blank patch values are not allowed; use null to erase a value",
+		));
+	}
+	Ok(Some(value))
+}
+
+#[cfg(test)]
+mod explicit_clear_tests {
+	use super::*;
+
+	#[derive(Debug, Deserialize)]
+	struct Patch {
+		#[serde(default, deserialize_with = "deserialize_clearable_text")]
+		text: Option<String>,
+		#[serde(default, deserialize_with = "deserialize_patch_text")]
+		nested: Option<Option<String>>,
+	}
+
+	#[test]
+	fn presave_patch_rejects_blank_strings() {
+		for field in ["text", "nested"] {
+			for value in ["", " ", "\t\n"] {
+				assert!(serde_json::from_value::<Patch>(serde_json::json!({field: value})).is_err());
+			}
+		}
+	}
+
+	#[test]
+	fn presave_patch_distinguishes_missing_null_and_text() -> std::result::Result<(), serde_json::Error> {
+		let missing: Patch = serde_json::from_str("{}")?;
+		assert_eq!(missing.text, None);
+		assert_eq!(missing.nested, None);
+		let clear: Patch = serde_json::from_str(r#"{"text":null,"nested":null}"#)?;
+		assert_eq!(clear.text.as_deref(), Some(""));
+		assert_eq!(clear.nested, Some(None));
+		let value: Patch = serde_json::from_str(r#"{"text":" before\nafter ","nested":"value"}"#)?;
+		assert_eq!(value.text.as_deref(), Some(" before\nafter "));
+		assert_eq!(value.nested, Some(Some("value".to_owned())));
+		Ok(())
 	}
 }
 

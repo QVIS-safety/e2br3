@@ -25,4 +25,5 @@ pub fn routes(mm: ModelManager) -> Router {
 		.merge(rest::routes_audit(mm.clone()))
 		// Submission tracking and gateway ACK callbacks
 		.merge(rest::routes_submissions(mm))
+		.route_layer(axum::middleware::from_fn(rest::write_contract::validate_json_write))
 }

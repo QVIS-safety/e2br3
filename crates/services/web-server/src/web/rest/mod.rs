@@ -39,6 +39,7 @@ pub mod submission_rest;
 pub mod terminology_rest;
 
 mod routes;
+pub(crate) mod write_contract;
 pub use routes::*;
 
 use lib_core::authorization::{

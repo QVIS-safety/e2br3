@@ -368,7 +368,6 @@ where
 	value
 		.as_deref()
 		.map(str::trim)
-		.filter(|value| !value.is_empty())
 		.map(parse_access_datetime)
 		.transpose()
 		.map_err(de::Error::custom)

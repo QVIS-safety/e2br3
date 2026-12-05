@@ -1,6 +1,6 @@
 use super::rows::{camelize_rows, camelize_value};
 use super::shared::*;
-use lib_core::model::presave::deserialize_patch_option;
+use lib_core::model::presave::deserialize_patch_text;
 use serde_json::Value;
 
 #[derive(Debug, Deserialize)]
@@ -411,13 +411,13 @@ pub struct StudyRegistrationNumberDetailsForUpdate {
 	pub id: Option<Uuid>,
 	pub deleted: Option<bool>,
 	pub sequence_number: Option<i32>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub registration_number: Option<Option<String>>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub registration_number_null_flavor: Option<Option<String>>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub country_code: Option<Option<String>>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub country_code_null_flavor: Option<Option<String>>,
 }
 
@@ -479,9 +479,9 @@ pub struct StudyFdaCrossReportedIndNumberDetailsForUpdate {
 	pub id: Option<Uuid>,
 	pub deleted: Option<bool>,
 	pub sequence_number: Option<i32>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub ind_number: Option<Option<String>>,
-	#[serde(default, deserialize_with = "deserialize_patch_option")]
+	#[serde(default, deserialize_with = "deserialize_patch_text")]
 	pub ind_number_null_flavor: Option<Option<String>>,
 }
 
