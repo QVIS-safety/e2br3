@@ -656,6 +656,7 @@ impl AdminSettingsBmc {
 		let sponsor_admin_role = match organization_type.as_str() {
 			ORG_TYPE_CRO => ROLE_SPONSOR_ADMIN_CRO,
 			ORG_TYPE_PHARMACEUTICAL_COMPANY => ROLE_SPONSOR_ADMIN_COMPANY,
+			"internal" => ROLE_SPONSOR_ADMIN_CRO,
 			_ => {
 				dbx.rollback_txn().await?;
 				return Err(crate::model::Error::Validation {

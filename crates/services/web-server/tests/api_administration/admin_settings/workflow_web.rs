@@ -1,12 +1,40 @@
 use crate::administration_support::request_json;
 use crate::common::{
-	cookie_header, init_test_mm, seed_company_org_with_users, seed_org_with_users,
-	Result,
+	cookie_header, init_test_mm, insert_user, seed_company_org_with_users,
+	seed_org_with_users, system_org_id, system_user_id, Result,
 };
 use axum::http::StatusCode;
 use lib_auth::token::generate_web_token;
+use lib_core::ctx::ROLE_SYSTEM_ADMIN;
 use serde_json::json;
 use serial_test::serial;
+
+#[serial]
+#[tokio::test]
+async fn system_admin_loads_internal_organization_settings() -> Result<()> {
+	let mm = init_test_mm().await?;
+	let admin = insert_user(
+		&mm,
+		system_org_id(),
+		ROLE_SYSTEM_ADMIN,
+		system_user_id(),
+		Some("systempwd"),
+	)
+	.await?;
+	let token = generate_web_token(&admin.email, admin.token_salt)?;
+	let cookie = cookie_header(&token.to_string());
+	let app = web_server::app(mm).expect("web server configuration");
+
+	let (status, body) =
+		request_json(&app, "GET", &cookie, "/api/admin/settings", None).await?;
+
+	assert_eq!(status, StatusCode::OK, "{body:?}");
+	assert_eq!(
+		body["workflow"]["statuses"][0]["allowed_roles"],
+		json!(["sponsor_admin_cro"])
+	);
+	Ok(())
+}
 
 #[serial]
 #[tokio::test]
